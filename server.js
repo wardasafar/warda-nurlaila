@@ -1,0 +1,11 @@
+import express from 'express';import fs from 'node:fs';import {DatabaseSync} from 'node:sqlite';
+const DIR=process.env.DATA_DIR||'./data';fs.mkdirSync(DIR,{recursive:true});
+const db=new DatabaseSync(DIR+'/wisuda.db');
+db.exec(`CREATE TABLE IF NOT EXISTS wishes(id INTEGER PRIMARY KEY,guest_name TEXT NOT NULL,message TEXT NOT NULL,created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')));`);
+const q=s=>db.prepare(s).all(),run=(s,...a)=>db.prepare(s).run(...a);
+const app=express();app.set('trust proxy',1);app.use(express.json({limit:'20kb'}));app.use(express.static('public'));
+const hits=new Map(),limit=(max)=>(r,s,n)=>{const k=r.ip+r.path,t=Date.now(),a=(hits.get(k)||[]).filter(x=>t-x<6e5);if(a.length>=max)return s.status(429).json({error:'Terlalu sering, coba lagi nanti.'});a.push(t);hits.set(k,a);n()};
+const wishes=()=>q('SELECT * FROM wishes ORDER BY id DESC');
+app.get('/api/wishes',(r,s)=>s.json(wishes()));
+app.post('/api/wishes',limit(5),(r,s)=>{const{guest_name:n,message:m,website}=r.body||{};if(website||typeof n!=='string'||typeof m!=='string'||!n.trim()||!m.trim()||n.length>60||m.length>500)return s.status(400).json({error:'Isi nama (maks. 60) dan ucapan (maks. 500).'});run('INSERT INTO wishes(guest_name,message) VALUES(?,?)',n.trim(),m.trim());s.json(wishes())});
+app.listen(process.env.PORT||3000,()=>console.log('Jalan di port '+(process.env.PORT||3000)));

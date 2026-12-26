@@ -1,0 +1,87 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan Wisuda</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--a:#A2D2FF;--ink:#294766}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font:300 15px/1.7 Poppins,sans-serif;color:var(--ink);background:linear-gradient(#EAF6FF,#fff,#DCEEFF);overflow-x:hidden;text-align:center}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.25;overflow-wrap:anywhere}h1{font-size:clamp(30px,8vw,54px)}h2{font-size:28px;margin-bottom:20px}.v{font:clamp(34px,10vw,54px) 'Great Vibes',cursive}
+section,footer{padding:56px 20px;max-width:760px;margin:auto}.g{background:#ffffffa8;backdrop-filter:blur(10px);border:1px solid #DDE5EE;border-radius:24px;padding:22px;box-shadow:0 12px 32px #5b8fc422}
+#open{position:fixed;inset:0;z-index:5;background:radial-gradient(#fff,#BDE0FE);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;overflow:auto;transition:1s}#open.x{opacity:0;visibility:hidden}
+.ph{width:190px;height:250px;flex:none;border-radius:50%;border:8px solid #fff;outline:1px solid var(--a);object-fit:cover;background:#DCEEFF;margin:18px;animation:f 5s ease-in-out infinite}.big{width:250px;height:330px}
+button,.b{display:inline-block;border:0;border-radius:40px;padding:13px 24px;margin:6px;background:var(--a);color:#17324d;font:500 14px Poppins;cursor:pointer;text-decoration:none;transition:.3s}button:hover,.b:hover{transform:translateY(-3px)}
+#cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#cd div{padding:12px 2px}#cd b{display:block;font:700 32px 'Playfair Display';animation:p .4s}
+input,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid var(--a);border-radius:14px;font:inherit}
+#gal{columns:2;gap:10px}@media(min-width:600px){#gal{columns:3}}#gal img{width:100%;border-radius:16px;margin-bottom:10px;cursor:pointer;transition:.4s}#gal img:hover{transform:scale(1.04)}
+.w{text-align:left;margin:12px 0;animation:in .7s;overflow-wrap:anywhere}iframe{width:100%;height:300px;border:0;border-radius:20px;margin-top:18px}
+#lb{position:fixed;inset:0;background:#102338ee;z-index:8;display:none;align-items:center;justify-content:center}#lb img{max-width:92vw;max-height:78vh}#lb button{position:absolute;bottom:20px}
+#mus{position:fixed;right:14px;bottom:14px;z-index:6;display:none}#mus button{width:56px;height:56px;border-radius:50%;padding:0;font-size:26px;border:3px solid #fff}.on{animation:s 4s linear infinite}#mp{display:none;position:absolute;right:0;bottom:70px;width:200px}
+i{position:fixed;top:-20px;z-index:7;pointer-events:none;width:12px;height:16px;border-radius:80% 0;background:#fff;box-shadow:0 0 8px #8ec5fc;animation:d linear forwards}
+.fl{position:absolute;font-size:70px;color:#fff;text-shadow:0 0 14px #6faee8}
+.rv{opacity:0;translate:0 30px;transition:1s}.rv.in{opacity:1;translate:0}
+@keyframes f{50%{translate:0 -10px}}@keyframes s{to{rotate:360deg}}@keyframes d{to{translate:80px 108vh;rotate:400deg}}@keyframes in{from{opacity:0;translate:0 20px}}@keyframes p{from{opacity:.2;translate:0 -6px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="open" style="justify-content:safe center">
+<span class="fl" style="top:0;left:6px">❀</span><span class="fl" style="bottom:0;right:6px">❀</span>
+<p>Undangan Wisuda</p><h3></h3>
+<div class="v" data-k="name"></div>
+<img class="ph" data-img="photo" alt="Foto wisudawan" style="width:150px;height:195px;margin:12px">
+<p><b>Rabu, 30 Desember 2026</b><br>Pukul 13.00 WIT<br>Aula Hotel Bolivar</p>
+<p style="margin-top:12px">Kepada Yth.<br><b id="tamu">Bapak/Ibu/Saudara/i</b></p>
+<p style="margin-top:12px">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir dalam acara wisuda kami.</p>
+<button id="go">BUKA UNDANGAN</button>
+</div>
+<script>const tamu=new URLSearchParams(location.search).get('to');if(tamu)document.getElementById('tamu').textContent=tamu;</script>
+<main>
+<section id="hero"><div class="v">A Special Graduation Celebration</div><img class="ph big" data-img="photo" alt="Foto wisudawan"><h1 data-k="name"></h1><h3 data-k="degree"></h3><p><span data-k="program"></span><br><span data-k="faculty"></span><br><span data-k="university"></span></p></section>
+<section><h2 id="ct">Menuju hari wisuda</h2><div id="cd"></div></section>
+<section class="rv"><div class="g"><h2 data-k="event"></h2><p>📅 <span id="tgl"></span><br>🕘 <span id="jam"></span><br>📍 <b data-k="venue"></b><br><span data-k="address"></span></p><a class="b" href="#loc">Lihat Lokasi</a></div></section>
+<section class="rv" id="loc"><h2>Lokasi acara</h2><iframe id="map" title="Peta lokasi" loading="lazy"></iframe><a class="b" id="nav" target="_blank" rel="noopener">Buka di Google Maps</a></section>
+<section class="rv"><h2>Galeri</h2><div id="gal"></div></section>
+<section class="rv"><h2>Ucapan dan doa</h2><form class="g" id="form"><input name="guest_name" placeholder="Nama Anda" maxlength="60" required><textarea name="message" placeholder="Ucapan dan doa" maxlength="500" rows="4" required></textarea><input name="website" tabindex="-1" autocomplete="off" style="display:none"><button>Kirim ucapan</button><p id="st" role="status"></p></form><h3 id="n"></h3><div id="list"></div></section>
+<section class="rv"><h2>Bagikan undangan</h2><a class="b" id="wa" target="_blank" rel="noopener">Bagikan lewat WhatsApp</a><button id="copy">Salin link</button></section>
+<footer><span class="v">❀</span><p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><div class="v" data-k="name"></div></footer>
+</main>
+<div id="lb"><img alt="Foto galeri"><button style="left:14px" data-d="-1">Sebelumnya</button><button data-d="0">Tutup</button><button style="right:14px" data-d="1">Berikutnya</button></div>
+<div id="mus"><div id="mp" class="g"><b id="mt"></b><input id="vol" type="range" min="0" max="1" step=".05" value=".6" aria-label="Volume"><button id="pp" style="width:auto;height:auto;font-size:14px;border-radius:20px;padding:6px 16px">Play / Pause</button></div><button id="disc" aria-label="Pemutar musik">💿</button></div><audio id="au" loop></audio>
+<script>
+// ===== UBAH DATA DI SINI =====
+const ATUR={
+ name:'Warda Safar & Nurlaila Y. Rahman', degree:'A.Md.Kep',
+ university:'POLTEKKES KEMENKES', faculty:'TERNATE', program:'KEPERAWATAN',
+ event:'Wisuda DIII',
+ datetime:'2026-12-30T13:00',            // tanggal dan jam WIT, contoh '2027-03-20T09:00'
+ venue:'Aula Hotel Boulevard', address:'Ternate, Maluku Utara',
+ maps:'https://maps.app.goo.gl/hfognDRxUUGwwVsVA',                // link Google Maps (boleh kosong)
+ accent:'#A2D2FF',
+ photo:'profil.jpg',       // taruh foto Anda di folder public
+ background:'bacround.jpg',          // contoh 'background.jpg'
+ galeri:['pojolo.jpg','ela.jpg'],              // contoh ['galeri1.jpg','galeri2.jpg']
+ lagu:'cuped.mp3',                // contoh 'lagu.mp3'
+ judulLagu:'cuped'
+};
+</script>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);let D,target=null,state,G=[],cur=0;
+function petal(n=1,color){while(n--){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}vw;animation-duration:${4+Math.random()*7}s;scale:${.3+Math.random()*.7}`;if(color)e.style.background=['#A2D2FF','#fff','#ffd97d','#5fa8ee'][n%4];e.onanimationend=()=>e.remove();document.body.append(e)}}
+setInterval(()=>!document.hidden&&petal(),700);
+function wishes(w){$('#n').textContent=w.length+' ucapan';$('#list').replaceChildren(...w.map(x=>{const d=document.createElement('div');d.className='w g';for(const[t,v]of[['b',x.guest_name],['p',x.message],['small',new Date(x.created_at).toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT']]){const e=document.createElement(t);e.textContent=v;d.append(e)}return d}))}
+function tick(){if(!target){$('#ct').textContent='Tanggal wisuda segera diumumkan';return}
+const now=new Date(),day=d=>d.toLocaleDateString('en-CA',{timeZone:'Asia/Jayapura'}),ms=target-now;
+const st=ms>0?'wait':day(now)===day(target)?'today':'past';
+if(st!=='wait'){$('#cd').hidden=true;$('#ct').textContent=st==='today'?'HARI INI ADALAH HARI WISUDA! Selamat! 🎓':'Terima kasih atas doa dan kehadiran Anda';if(st==='today'&&state!==st)petal(150,true)}else{const v=[ms/864e5,ms/36e5%24,ms/6e4%60,ms/1e3%60].map(x=>String(Math.floor(x)).padStart(2,'0'));
+['HARI','JAM','MENIT','DETIK'].forEach((l,i)=>{let c=$('#cd').children[i];if(!c){c=document.createElement('div');c.className='g';c.innerHTML='<b></b>'+l;$('#cd').append(c)}const b=c.firstChild;if(b.textContent!==v[i]){const x=b.cloneNode();x.textContent=v[i];b.replaceWith(x)}})}state=st}
+fetch('/api/wishes').then(r=>r.json()).catch(()=>[]).then(w=>{const d={s:ATUR,gallery:ATUR.galeri.map(f=>({filename:f})),music:ATUR.lagu?{music_file:ATUR.lagu,music_title:ATUR.judulLagu}:null,wishes:w};D=d;const s=d.s;document.documentElement.style.setProperty('--a',s.accent);all('[data-k]').forEach(e=>e.textContent=s[e.dataset.k]);
+all('[data-img]').forEach(e=>s.photo?e.src=s.photo:e.removeAttribute('src'));
+if(s.background)$('#hero').style.background=`linear-gradient(#ffffffc0,#eaf6ffd0),url(${s.background}) center/cover fixed`;
+if(s.datetime){target=new Date(s.datetime+':00+09:00');const o={timeZone:'Asia/Jayapura'};$('#tgl').textContent=target.toLocaleDateString('id-ID',{...o,dateStyle:'full'});$('#jam').textContent=target.toLocaleTimeString('id-ID',{...o,timeStyle:'short'})+' WIT'}else $('#tgl').textContent='Segera diumumkan';
+const loc=encodeURIComponent(s.venue+', '+s.address);$('#map').src=`https://maps.google.com/maps?q=${loc}&output=embed`;$('#nav').href=s.maps||'https://www.google.com/maps/search/?api=1&query='+loc;
+G=d.gallery;$('#gal').replaceChildren(...G.map((g,i)=>{const e=new Image();e.src=g.filename;e.alt='Foto galeri '+(i+1);e.loading='lazy';e.onclick=()=>show(i);return e}));if(!G.length)$('#gal').textContent='Foto akan segera hadir.';
+if(d.music){$('#au').src=d.music.music_file;$('#mt').textContent=d.music.music_title}
+$('#wa').href='https://wa.me/?text='+encodeURIComponent(`Dengan hormat, kami mengundang Anda ke acara wisuda ${s.name}. Buka undangan: ${location.origin}`);wishes(d.wishes);tick();setInterval(tick,1000)});
+function show(i){cur=(i+G.length)%G.length;$('#lb img').src=G[cur].filename;$('#lb').style.display='flex'}
+all('#lb button').forEach(b=>b.onclick=()=>+b.dataset.d?show(cur+ +b.dataset.d):$('#lb').style.display='none');
+const au=$('#au'),play=()=>au.play().catch(()=>{});au.volume=.6;au.onplay=au.onpause=()=>$('#disc').className=au.paused?'':'on';
+$('#go').onclick=()=>{$('#open').className='x';petal(30);if(D?.music){$('#mus').style.display='block';play()}fetch('/api/visit',{method:'POST'})};
+$('#disc').onclick=()=>$('#mp').style.display=$('#mp').style.display==='block'?'none':'block';$('#pp').onclick=()=>au.paused?play():au.pause();$('#vol').oninput=e=>au.volume=e.target.value;
+$('#copy').onclick=e=>navigator.clipboard.writeText(location.origin).then(()=>e.target.textContent='Link tersalin',()=>prompt('Salin link:',location.origin));
+$('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,r=await fetch('/api/wishes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}),j=await r.json();$('#st').textContent=r.ok?'Ucapan terkirim. Terima kasih!':j.error;if(r.ok){f.reset();wishes(j)}};
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")));all("main .rv").forEach(e=>io.observe(e));
+</script></body></html>
